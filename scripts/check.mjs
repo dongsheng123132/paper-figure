@@ -1363,6 +1363,15 @@ export async function checkFigure(workDir, opts = {}) {
   let palette = null
   try { palette = getPalette(paletteId) } catch { palette = null }
   if (!palette) palette = (FALLBACK_PALETTES && FALLBACK_PALETTES[paletteId]) || null
+  // 认不出的配色名不许当「已声明色盲安全」：getPalette 会静默回退到默认色板（okabe-ito，
+  // colorblind_safe=true），若直接采信，palette 拼错的图就跳过红绿检查、被判「通过」。
+  // 这里按「未声明」处理并单独报一条，让用户先改名字再看颜色结论。
+  if (palette && palette.fallbackFrom) {
+    add('warn', 'PALETTE_UNKNOWN',
+      `figure.json 里的配色「${palette.fallbackFrom}」在 assets/palettes.json 里不存在，渲染时会按 ${palette.id} 兜底 —— 但这张图并没有声明色盲安全配色，下面的红绿判断按「未声明」算。`,
+      `先改成真实配色名（\`node scripts/fig.mjs palettes\` 列出全部 id 与别名），再重跑 check；拼错的名字会让颜色检查失去意义。`)
+    palette = { ...palette, colorblind_safe: false, grayscale_ok: false }
+  }
 
   if (svg) {
     const hslColors = []

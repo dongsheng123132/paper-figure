@@ -187,6 +187,23 @@ await test('check：坏样例能查出 8 类问题', async () => {
   return `${r.issues.length} 条问题 / ${Object.keys(Object.fromEntries(r.issues.map((i) => [i.code, 1]))).length} 种 code`
 })
 
+await test('check：配色名拼错不能静默放行红绿（2026-11-21 抓到的假阴性）', async () => {
+  const dir = cloneFixture('broken')
+  const specPath = join(dir, 'figure.json')
+  const spec = readJson(specPath)
+  spec.palette = 'defualt' // 故意拼错：palettes.json 里没有这个名字
+  writeFileSync(specPath, JSON.stringify(spec, null, 2))
+  const r = await checkMod.checkFigure(dir, {})
+  const codes = r.issues.map((i) => i.code)
+  assertIncludes(codes, 'PALETTE_UNKNOWN', '问题列表')
+  assertIncludes(codes, 'COLORBLIND_RED_GREEN', '问题列表')
+  assert(r.pass === false, '配色名拼错却 pass=true')
+  const pu = r.issues.find((i) => i.code === 'PALETTE_UNKNOWN')
+  assert(pu.level === 'warn', `PALETTE_UNKNOWN 应该是 warn，实际是 ${pu.level}`)
+  assert(/defualt/.test(pu.message), 'PALETTE_UNKNOWN 的提示里要写回用户填错的那个名字')
+  return '拼错的配色名 → 报 PALETTE_UNKNOWN，红绿照查'
+})
+
 await test('check：位图刊能查出 DPI 不足（PLOS 300dpi / figure.json 150dpi）', async () => {
   const dir = cloneFixture('broken-raster')
   const r = await checkMod.checkFigure(dir, {})
