@@ -1095,7 +1095,7 @@ export async function checkFigure(workDir, opts = {}) {
   if (preset.verified === '待核') {
     add('warn', 'JOURNAL_PRESET_UNVERIFIED',
       `${preset.label} 的规格标的是「待核」：这些数字是常见值，不是任何一本刊/任何一所学校的硬规定。`,
-      `投稿/送审前对一遍 ${preset.source || preset.notes || '目标单位的最新规范'}；这条 check 只提示，不据此判死。`)
+      `投稿/送审前对一遍 ${preset.source || preset.notes || '目标单位的最新规范'}；这张卡只说明来源，字号/栏宽等仍按下面的常见值判，过与不过都以官方页为准。`)
   }
 
   /* ---- 图注（中文刊/学位论文常查，英文刊也建议写） ---- */
@@ -1192,7 +1192,7 @@ export async function checkFigure(workDir, opts = {}) {
         })
         const sample = tooSmall.slice(0, 3).map((t) => `「${t.content.slice(0, 14)}」`).join('、')
         add('error', 'FONT_SIZE_BELOW_MIN',
-          `图里最小字号 ${round(minPt)}pt，低于 ${preset.label} 要求的 ${preset.min_font_pt}pt${sample ? `；涉及 ${tooSmall.length} 处文字，例如 ${sample}` : ''}。缩到 5pt 以下的字，印刷后基本看不清。`,
+          `图里最小字号 ${round(minPt)}pt，低于 ${preset.label} 要求的 ${preset.min_font_pt}pt${sample ? `；涉及 ${tooSmall.length} 处文字，例如 ${sample}` : ''}。小于 ${preset.min_font_pt}pt 的字，印刷后基本看不清。`,
           `把 figure.json 的 font_size_pt 提到 ≥${preset.min_font_pt}（建议 ${preset.min_font_pt + 1}pt 留余量）后重跑 render；如果提字号后放不下，就先减文字量或加宽到双栏。`)
       }
       if (preset.max_font_pt && maxPt > preset.max_font_pt + 0.05) {

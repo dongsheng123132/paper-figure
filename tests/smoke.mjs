@@ -187,6 +187,18 @@ await test('check：坏样例能查出 8 类问题', async () => {
   return `${r.issues.length} 条问题 / ${Object.keys(Object.fromEntries(r.issues.map((i) => [i.code, 1]))).length} 种 code`
 })
 
+await test('check：字号下限的解释不能写死 5pt（IEEE 8pt 时会自相矛盾）', async () => {
+  const dir = cloneFixture('broken')
+  const r = await checkMod.checkFigure(dir, { journal: 'ieee' })
+  const font = r.issues.find((i) => i.code === 'FONT_SIZE_BELOW_MIN')
+  assert(font, 'IEEE 8pt 下没报字号上限，用例已失效')
+  assert(font.message.includes('8pt'), `解释里应出现该刊的 8pt，实际：${font.message}`)
+  assert(!font.message.includes('5pt 以下'), `解释里不该再写死 5pt，实际：${font.message}`)
+  const unv = r.issues.find((i) => i.code === 'JOURNAL_PRESET_UNVERIFIED')
+  if (unv) assert(!unv.fix.includes('不据此判死'), `待核提示不能声称“不判死”，同一次运行里字号是按常见值判死的：${unv.fix}`)
+  return 'IEEE 的解释与待核提示都与实际判定一致'
+})
+
 await test('check：配色名拼错不能静默放行红绿（2026-11-21 抓到的假阴性）', async () => {
   const dir = cloneFixture('broken')
   const specPath = join(dir, 'figure.json')
