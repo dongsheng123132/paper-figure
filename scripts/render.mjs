@@ -1146,6 +1146,10 @@ function drawEdgeLabels(plan, ctx, yShift) {
       const pick = cands.find((c) => !hit(c.x, c.y))
       if (pick) mid = pick
     }
+    // 沿法线外让可能把标签抬到内容原点上方，文字顶端就会越过 3mm 上边距
+    // （selftest 的“四边留白 ≥3mm”会红）。把中心压回安全线内，最多挪不到 1mm。
+    const minCenterY = MARGIN_MM - yShift + fs * PT_TO_MM * 0.72
+    if (mid.y < minCenterY) mid.y = minCenterY
     const wText = wLabel
     const bx = mid.x - wText / 2 - 0.7
     const by = mid.y + yShift - fs * PT_TO_MM * 0.86
