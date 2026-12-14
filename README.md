@@ -253,3 +253,13 @@ Read these three before drawing: `references/figure-types.md` (choosing the wron
 
 MIT. Copyright (c) 2026 he fangsheng (hfshfg).
 Figures you produce with this tool are yours (or your institution's) — we only wrote the layout code.
+
+<!-- xlink:related -->
+
+## 相关项目
+
+- [PaperGuard 论文体检](https://github.com/dongsheng123132/paperguard): 扫描统计自洽、数字一致与图片复用的潜在问题，输出报告辅助人工复核。疑点并非学术不端结论。
+- [长文档一致性检查](https://github.com/dongsheng123132/doc-consistency): 离线检查编号、交叉引用、术语漂移和合稿遗漏。支持 Word、Markdown 与纯文本，发现附精确位置。
+- [科研平权 · Personal Science](https://github.com/dongsheng123132/personal-science): 21 个在家就能做的实验：每页写清要什么、怎么做、坑在哪、怎么算做成，失败的也收。CC0，随便抄。
+
+全部项目见[官网项目索引](https://www.hequbing.com/#p-paper-figure)。
