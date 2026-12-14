@@ -1,6 +1,6 @@
 # paper-figure — submission-ready paper figures
 
-**作者 / Author：He Fangsheng (贺方升 / 贺去病; also known as Dosen) · [hequbing.com](https://www.hequbing.com)** — 全部开源项目：[hequbing.com 项目页](https://www.hequbing.com/#p-paper-figure)
+**作者 / Author：He Fangsheng (贺方升 / 贺去病; also known as Dosen) · [hequbing.com](https://www.hequbing.com)** — 全部开源项目：[hequbing.com 项目页](https://www.hequbing.com/projects/paper-figure)
 
 **Figures are computed, not drawn.**
 
@@ -262,4 +262,3 @@ Figures you produce with this tool are yours (or your institution's) — we only
 - [长文档一致性检查](https://github.com/dongsheng123132/doc-consistency): 离线检查编号、交叉引用、术语漂移和合稿遗漏。支持 Word、Markdown 与纯文本，发现附精确位置。
 - [科研平权 · Personal Science](https://github.com/dongsheng123132/personal-science): 21 个在家就能做的实验：每页写清要什么、怎么做、坑在哪、怎么算做成，失败的也收。CC0，随便抄。
 
-全部项目见[官网项目索引](https://www.hequbing.com/#p-paper-figure)。
