@@ -1,5 +1,7 @@
 # paper-figure — submission-ready paper figures
 
+**作者 / Author：He Fangsheng (贺方升 / 贺去病; also known as Dosen) · [hequbing.com](https://www.hequbing.com)** — 全部开源项目：[hequbing.com/#works](https://www.hequbing.com/#works)
+
 **Figures are computed, not drawn.**
 
 **Journal-compliant layout + a hard check + a fix list.** Turn "my figure was sent back" into one command: pipeline, architecture, mechanism and data figures laid out to the target journal's column width, type size, DPI and file format; a free local compliance check; and a cheap multi-model review that returns a list you can actually work through.
